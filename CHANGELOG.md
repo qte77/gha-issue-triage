@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from bare `main` commits to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84). The pins are now in tag form, so Dependabot can follow qte77/.github releases
 - `publish-release.yml` restricts its `workflow_run` trigger to push runs from this
   repository (the publish job also requires the resolve job to succeed) and carries a
   scoped inline zizmor ignore for `dangerous-triggers` with the reason.

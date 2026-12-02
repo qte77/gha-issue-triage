@@ -84,7 +84,7 @@ runs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       with:
         repository: qte77/.github
-        ref: 43ad1211e962f82fab823377dcc7272054d8196c
+        ref: d448a754d718e0a849da8556ea5ab7d7e29ce2cb  # v0.1.3
         path: .decide-gate
         sparse-checkout: actions/decide
         persist-credentials: false

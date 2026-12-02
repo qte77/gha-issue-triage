@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `action.yaml` moves the shadow-mode `decide` gate checkout (`ref:`) from a bare `main` commit
+  (`43ad1211`) to the qte77/.github v0.1.3 tag commit (`d448a754`), with a `# v0.1.3` comment.
+  `actions/decide` code is unchanged between the two; only its README gained 3 lines and a
+  `CONVENTIONS.md` was added. Dependabot does not update `ref:` inputs, so this pin is moved by hand
+  (qte77/.github#18).
 - Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from bare `main` commits to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82); Release notes drop a trailing `---` separator (qte77/.github#84). The pins are now in tag form, so Dependabot can follow qte77/.github releases
 - `publish-release.yml` restricts its `workflow_run` trigger to push runs from this
   repository (the publish job also requires the resolve job to succeed) and carries a

@@ -1,0 +1,15 @@
+---
+name: Dependency Review
+
+# Fails a PR that adds a dependency with a known vulnerability of high severity
+# or above, uv.lock packages included (qte77/.github#89).
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    uses: qte77/.github/.github/workflows/dependency-review.yml@877a57fe9f3fdf3028b028fb80693d6a28b58d7f  # 2026-12-12 (main)

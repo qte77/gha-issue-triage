@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `dependency-review.yml` runs the qte77/.github dependency-review reusable on pull requests to
+  `main`: a PR that adds a dependency with a known high or critical vulnerability fails, `uv.lock`
+  packages included (qte77/.github#89)
+
 ### Changed
 
 - `action.yaml` moves the shadow-mode `decide` gate checkout (`ref:`) from a bare `main` commit

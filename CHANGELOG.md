@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` link to it is removed. Claude Code
+  loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - `action.yaml` moves the shadow-mode `decide` gate checkout (`ref:`) from a bare `main` commit
   (`43ad1211`) to the qte77/.github v0.1.3 tag commit (`d448a754`), with a `# v0.1.3` comment.
   `actions/decide` code is unchanged between the two; only its README gained 3 lines and a

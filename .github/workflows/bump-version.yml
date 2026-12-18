@@ -23,7 +23,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: qte77/.github/.github/workflows/bump-version.yml@d448a754d718e0a849da8556ea5ab7d7e29ce2cb  # v0.1.3
+    uses: qte77/.github/.github/workflows/bump-version.yml@b5b6c4146287bc771a77f79ffc745c37cf3b143e  # v0.1.4
     with:
       bump_type: ${{ inputs.bump_type }}
       open_pr: ${{ inputs.open_pr }}

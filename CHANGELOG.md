@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `.github/workflows/contact-data.yml`: CI fails when a new commit holds an email address or
+  phone number, in its author, message or added lines (`tests/` skipped)
 - `dependency-review.yml` runs the qte77/.github dependency-review reusable on pull requests to
   `main`: a PR that adds a dependency with a known high or critical vulnerability fails, `uv.lock`
   packages included (qte77/.github#89)

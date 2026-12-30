@@ -33,6 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   change in the shared workflow since the old pin is an optional `scriv_pin` input, which this repo
   does not set.
 
+### Fixed
+
+- `uv.lock` is back in step with `pyproject.toml` (`uv lock --check` passes). The release workflow
+  now relocks after each version bump (`sync_lockfile: true`), and `action.yaml` runs the app with
+  `uv run --no-sync`, so a run no longer rewrites the lock or installs dev tools (qte77/.github#37)
+
 ---
 
 ## [0.7.2] - 2026-11-14

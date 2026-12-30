@@ -120,4 +120,4 @@ runs:
         UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/.venv
       run: |
         uv sync --frozen --no-dev --project "${{ github.action_path }}"
-        uv run --project "${{ github.action_path }}" python "${{ github.action_path }}/src/app.py"
+        uv run --no-sync --project "${{ github.action_path }}" python "${{ github.action_path }}/src/app.py"

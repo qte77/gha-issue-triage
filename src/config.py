@@ -32,6 +32,9 @@ class AppSettings(BaseSettings):
     github_event_path: str = ""
     github_repository: str = ""
 
+    # Author gate: comma-separated issue.author_association values to triage.
+    allowed_associations: str = "OWNER,MEMBER,COLLABORATOR"
+
     # decide() shadow mode (optional, off by default) — asks the triage's
     # decision-shaped questions through the shared qte77/.github decide()
     # gate for calibration, alongside (never instead of) the existing LLM

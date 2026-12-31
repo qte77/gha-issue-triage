@@ -56,13 +56,18 @@ jobs:
 > **GitHub Models was retired 2026-07-30**, so the default `MODEL` no longer works on its own — set
 > `api_base` + `llm-api-key` (any OpenAI-compatible backend) or `ANTHROPIC_API_KEY`.
 
+From the release after 0.7.2, only issues opened by an `OWNER`, `MEMBER` or `COLLABORATOR` are
+triaged by default; widen this with `allowed-associations`. Titles are cut to 300 and bodies to 8,000 characters before they
+reach a prompt.
+
 All inputs, other backends (Mistral, Cerebras, Groq, Ollama, ...) and troubleshooting: see
 [`docs/integrations.md`](docs/integrations.md).
 
 ## Why
 
 Triage usually means a maintainer reading every new issue before anything else happens. This
-action does that first pass automatically on every opened or edited issue: duplicate check,
+action does that first pass automatically on opened or edited issues (see the author gate under
+How): duplicate check,
 relevance, feasibility. It leaves labels and one sticky comment, using whichever LLM backend you
 point it at.
 

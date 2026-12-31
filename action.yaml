@@ -33,6 +33,12 @@ inputs:
   SIMILARITY_THRESHOLD:
     description: "Fuzzy match threshold 0-1."
     default: "0.6"
+  allowed-associations:
+    description: >-
+      Comma-separated author_association values whose issues are triaged; other
+      authors are skipped with a notice. Add CONTRIBUTOR, FIRST_TIME_CONTRIBUTOR,
+      FIRST_TIMER or NONE to triage outside contributors.
+    default: "OWNER,MEMBER,COLLABORATOR"
   decide-shadow:
     description: >-
       When "true", additionally asks the triage's decision-shaped questions
@@ -110,6 +116,7 @@ runs:
         ANTHROPIC_API_KEY: ${{ inputs.ANTHROPIC_API_KEY }}
         MAX_DUPLICATES: ${{ inputs.MAX_DUPLICATES }}
         SIMILARITY_THRESHOLD: ${{ inputs.SIMILARITY_THRESHOLD }}
+        ALLOWED_ASSOCIATIONS: ${{ inputs.allowed-associations }}
         DECIDE_SHADOW: ${{ inputs.decide-shadow }}
         DECIDE_BACKEND: ${{ inputs.decide-backend }}
         DECIDE_MODEL: ${{ inputs.decide-model }}

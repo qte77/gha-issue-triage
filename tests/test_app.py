@@ -10,15 +10,29 @@ from errors import TriageFailure, TriageFailureError
 from src.app import main
 
 
-def _write_event(tmp_path, event_name, action, issue_number=1, title="Test", body="body"):
+def _write_event(
+    tmp_path,
+    event_name,
+    action,
+    issue_number=1,
+    title="Test",
+    body="body",
+    association="OWNER",
+    **settings,
+):
     """Helper: write a GitHub event payload and return settings pointing at it."""
     payload = {
         "action": action,
-        "issue": {"number": issue_number, "title": title, "body": body},
+        "issue": {
+            "number": issue_number,
+            "title": title,
+            "body": body,
+            "author_association": association,
+        },
     }
     event_file = tmp_path / "event.json"
     event_file.write_text(json.dumps(payload))
-    return AppSettings(github_event_name=event_name, github_event_path=str(event_file))
+    return AppSettings(github_event_name=event_name, github_event_path=str(event_file), **settings)
 
 
 @patch("src.app.post_summary")
@@ -321,13 +335,7 @@ def test_main_decide_shadow_on_calls_run_shadow_and_passes_result(
     mock_shadow.return_value = {
         "relevance_relevant": {"value": True, "probability": 0.9, "band": "act"}
     }
-    event = tmp_path / "event.json"
-    event.write_text(
-        json.dumps({"action": "opened", "issue": {"number": 1, "title": "T", "body": "B"}})
-    )
-    settings = AppSettings(
-        github_event_name="issues", github_event_path=str(event), decide_shadow=True
-    )
+    settings = _write_event(tmp_path, "issues", "opened", title="T", body="B", decide_shadow=True)
 
     # Act
     with patch("config.settings", settings):
@@ -370,3 +378,86 @@ def test_main_dispatches_reopened_issue(
     # Assert
     mock_dup.assert_called_once()
     mock_post.assert_called_once()
+
+
+# ---------------------------------------------------------------------------
+# Author gate: only allowed associations are triaged
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("association", ["NONE", "CONTRIBUTOR", "FIRST_TIMER", None])
+@patch("src.app.post_summary")
+@patch("src.app.score_relevance")
+@patch("src.app.find_duplicates")
+def test_main_skips_disallowed_author(mock_dup, mock_rel, mock_post, association, tmp_path, capsys):
+    """By default other authors, or a missing association, are skipped with a notice."""
+    settings = _write_event(tmp_path, "issues", "opened", association=association)
+
+    with patch("config.settings", settings):
+        main()
+
+    mock_dup.assert_not_called()
+    mock_rel.assert_not_called()
+    mock_post.assert_not_called()
+    assert "::notice::" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("association", "allowed"),
+    [
+        ("OWNER", None),
+        ("MEMBER", None),
+        ("COLLABORATOR", None),
+        ("NONE", "owner, none"),
+    ],
+)
+@patch("src.app.post_summary")
+@patch("src.app.apply_labels")
+@patch(
+    "src.app.analyze_feasibility",
+    return_value={"feasibility": "yes", "complexity": "high"},
+)
+@patch("src.app.score_relevance", return_value={"score": 8, "category": "bug"})
+@patch("src.app.find_duplicates", return_value=[])
+def test_main_triages_allowed_author(
+    mock_dup, mock_rel, mock_feas, mock_labels, mock_post, association, allowed, tmp_path
+):
+    """Default associations, and ones a caller adds, are triaged."""
+    extra = {} if allowed is None else {"allowed_associations": allowed}
+    settings = _write_event(tmp_path, "issues", "opened", association=association, **extra)
+
+    with patch("config.settings", settings):
+        main()
+
+    mock_post.assert_called_once()
+
+
+@patch("src.app.post_summary")
+@patch("src.app.apply_labels")
+@patch(
+    "src.app.analyze_feasibility",
+    return_value={"feasibility": "yes", "complexity": "high"},
+)
+@patch("src.app.score_relevance", return_value={"score": 8, "category": "bug"})
+@patch("src.app.find_duplicates", return_value=[])
+def test_main_passes_empty_string_for_null_body(
+    mock_dup, mock_rel, mock_feas, mock_labels, mock_post, tmp_path
+):
+    """GitHub sends `"body": null` for an empty issue; prompts get an empty string."""
+    settings = _write_event(tmp_path, "issues", "opened", body=None)
+
+    with patch("config.settings", settings):
+        main()
+
+    mock_rel.assert_called_once_with("Test", "")
+
+
+@patch("src.app.find_duplicates")
+def test_main_empty_allowed_associations_skips_everyone(mock_dup, tmp_path):
+    """An empty input fails closed: even the owner is skipped."""
+    settings = _write_event(tmp_path, "issues", "opened", allowed_associations="")
+
+    with patch("config.settings", settings):
+        main()
+
+    mock_dup.assert_not_called()

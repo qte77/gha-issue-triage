@@ -450,3 +450,14 @@ def test_main_passes_empty_string_for_null_body(
         main()
 
     mock_rel.assert_called_once_with("Test", "")
+
+
+@patch("src.app.find_duplicates")
+def test_main_empty_allowed_associations_skips_everyone(mock_dup, tmp_path):
+    """An empty input fails closed: even the owner is skipped."""
+    settings = _write_event(tmp_path, "issues", "opened", allowed_associations="")
+
+    with patch("config.settings", settings):
+        main()
+
+    mock_dup.assert_not_called()

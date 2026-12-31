@@ -20,8 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** the author gate is on by default, so issues by outside contributors are no longer
-  triaged. To widen it, add associations to `allowed-associations`. To turn it off, list all of
-  them: `allowed-associations: OWNER,MEMBER,COLLABORATOR,CONTRIBUTOR,FIRST_TIME_CONTRIBUTOR,FIRST_TIMER,MANNEQUIN,NONE`
+  triaged. To widen it, add associations to `allowed-associations`. To triage every author, list all
+  values: `allowed-associations: OWNER,MEMBER,COLLABORATOR,CONTRIBUTOR,FIRST_TIME_CONTRIBUTOR,FIRST_TIMER,MANNEQUIN,NONE`
   (#164)
 - `.github/dependabot.yaml`: version updates once a month instead of once a week
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` link to it is removed. Claude Code

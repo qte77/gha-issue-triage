@@ -66,7 +66,8 @@ All inputs, other backends (Mistral, Cerebras, Groq, Ollama, ...) and troublesho
 ## Why
 
 Triage usually means a maintainer reading every new issue before anything else happens. This
-action does that first pass automatically on every opened or edited issue: duplicate check,
+action does that first pass automatically on opened or edited issues (see the author gate under
+How): duplicate check,
 relevance, feasibility. It leaves labels and one sticky comment, using whichever LLM backend you
 point it at.
 

@@ -18,7 +18,7 @@ whether the requested thing is implementable at all.
 import json
 import subprocess
 
-from issue_text import UNTRUSTED_NOTE, fence_issue
+from issue_text import fence_issue
 from llm import call_llm
 
 
@@ -30,6 +30,7 @@ def analyze_feasibility(title: str, body: str) -> dict:
     estimated_effort are not meaningful (default to "high" / "weeks").
     """
     context = _get_codebase_summary()
+    fenced = fence_issue(title, body)
     system_prompt = (
         "You are an issue triage assistant. Analyze a GitHub issue along two "
         "orthogonal axes. Respond with valid JSON only, no markdown.\n"
@@ -41,11 +42,11 @@ def analyze_feasibility(title: str, body: str) -> dict:
         "if feasibility is 'yes' (ignored otherwise).\n"
         "- reasoning: one sentence covering both axes.\n"
         "- estimated_effort: one of hours, days, weeks (ignored if feasibility is 'no').\n"
-        f"{UNTRUSTED_NOTE}"
+        f"{fenced.note}"
     )
     user_prompt = (
         f"Codebase summary:\n{context}\n\n"
-        f"{fence_issue(title, body)}\n\n"
+        f"{fenced.text}\n\n"
         "Analyze this issue's feasibility and complexity."
     )
 

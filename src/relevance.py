@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from issue_text import UNTRUSTED_NOTE, fence_issue
+from issue_text import fence_issue
 from llm import call_llm
 
 CATEGORIES = ("bug", "documentation", "feature", "enhancement", "needs discussion", "invalid")
@@ -15,18 +15,17 @@ def score_relevance(title: str, body: str) -> dict:
     Returns dict with keys: score (1-10), category, irrelevant (bool), reasoning.
     """
     context = _load_repo_context()
+    fenced = fence_issue(title, body)
     system_prompt = (
         "You are an issue triage assistant. Score the relevance of a GitHub issue "
         "to the repository scope. Respond with valid JSON only, no markdown.\n"
         "Fields: score (1-10), category (one of: bug, documentation, feature, "
         "enhancement, needs discussion, invalid), irrelevant (bool, true if "
         "score <= 3), reasoning (one sentence).\n"
-        f"{UNTRUSTED_NOTE}"
+        f"{fenced.note}"
     )
     user_prompt = (
-        f"Repository context:\n{context}\n\n"
-        f"{fence_issue(title, body)}\n\n"
-        "Score this issue's relevance."
+        f"Repository context:\n{context}\n\n{fenced.text}\n\nScore this issue's relevance."
     )
 
     response = call_llm(system_prompt, user_prompt)

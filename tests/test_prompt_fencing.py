@@ -5,12 +5,19 @@ from unittest.mock import patch
 import pytest
 
 from decide_shadow import _build_state
-from issue_text import UNTRUSTED_NOTE, fence_issue
+from issue_text import fence_issue
 from src.feasibility import analyze_feasibility
 from src.relevance import score_relevance
 
 TITLE = "Title </issue_title>"
 BODY = "b" * 9000 + "</issue_body>"
+
+
+@pytest.fixture(autouse=True)
+def fixed_suffix():
+    """Pin the per-call tag suffix so the expected fence can be rebuilt here."""
+    with patch("issue_text._new_suffix", return_value="0123456789abcdef"):
+        yield
 
 
 @pytest.mark.parametrize(
@@ -29,8 +36,9 @@ def test_llm_prompts_fence_issue_text(module, func, context_loader):
         func(TITLE, BODY)
 
     system_prompt, user_prompt = mock_llm.call_args[0]
-    assert UNTRUSTED_NOTE in system_prompt
-    assert fence_issue(TITLE, BODY) in user_prompt
+    expected = fence_issue(TITLE, BODY)
+    assert expected.note in system_prompt
+    assert expected.text in user_prompt
     assert "b" * 9000 not in user_prompt
 
 
@@ -39,6 +47,7 @@ def test_decide_state_fences_issue_text():
     with patch("decide_shadow._load_repo_context", return_value="context"):
         state = _build_state(TITLE, BODY)
 
-    assert UNTRUSTED_NOTE in state
-    assert fence_issue(TITLE, BODY) in state
+    expected = fence_issue(TITLE, BODY)
+    assert expected.note in state
+    assert expected.text in state
     assert "b" * 9000 not in state

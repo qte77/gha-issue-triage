@@ -20,7 +20,7 @@ Source of truth: [`action.yaml`](../action.yaml).
 | `AI_TOKEN` | No | `github.token` | **Deprecated** — alias for `llm-api-key` |
 | `MAX_DUPLICATES` | No | `10` | Max duplicate candidates |
 | `SIMILARITY_THRESHOLD` | No | `0.6` | Fuzzy match threshold (0-1) |
-| `allowed-associations` | No | `OWNER,MEMBER,COLLABORATOR` | Comma-separated `author_association` values whose issues are triaged; other authors are skipped with a notice. Add `CONTRIBUTOR`, `FIRST_TIME_CONTRIBUTOR`, `FIRST_TIMER` or `NONE` to triage outside contributors |
+| `allowed-associations` | No | `OWNER,MEMBER,COLLABORATOR` | Comma-separated `author_association` values whose issues are triaged; other authors are skipped with a notice. Add `CONTRIBUTOR`, `FIRST_TIME_CONTRIBUTOR`, `FIRST_TIMER` or `NONE` to triage outside contributors. `UNKNOWN` also admits payloads with no `author_association` |
 | `decide-shadow` | No | `false` | Shadow-mode calibration: ask the triage's decision-shaped questions through the shared `qte77/.github` `decide()` gate and append the probabilities to the sticky comment. Never sets labels or changes the existing analysis — see [decide() shadow mode](#decide-shadow-mode-calibration) |
 | `decide-backend` | No | `clef` | `decide()` backend for shadow mode: `clef`, `jev`, or `cf` |
 | `decide-model` | No | `clef` | Model passed to `decide()` for backend `clef`: `clef` or `clef-flash` |
@@ -165,7 +165,8 @@ Path 0 (GitHub Models) is omitted — it is retired and no longer a viable optio
 ## Summary comment format
 
 This repo dogfoods the action via [`self-triage.yml`](../.github/workflows/self-triage.yml), so
-every new or edited issue here shows a live example. The sticky comment looks like:
+new or edited issues here show a live example; once its pin moves past v0.7.2, only issues by
+allowed associations are triaged. The sticky comment looks like:
 
 ```md
 ### AI triage summary

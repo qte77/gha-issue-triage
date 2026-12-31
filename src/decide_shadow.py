@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import config
-from issue_text import UNTRUSTED_NOTE, fence_issue
+from issue_text import fence_issue
 from relevance import CATEGORIES as _RELEVANCE_CATEGORIES
 from relevance import _load_repo_context
 
@@ -122,7 +122,8 @@ def _build_state(title: str, body: str) -> str:
     same scope framing as the existing relevance LLM call.
     """
     context = _load_repo_context()
-    return f"Repository context:\n{context}\n\n{UNTRUSTED_NOTE}\n{fence_issue(title, body)}"
+    fenced = fence_issue(title, body)
+    return f"Repository context:\n{context}\n\n{fenced.note}\n{fenced.text}"
 
 
 def _load_decide() -> Any:

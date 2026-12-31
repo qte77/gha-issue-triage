@@ -44,7 +44,8 @@ def main() -> None:
         print("::error::Could not read issue number from event payload")
         sys.exit(1)
 
-    # Author gate: before any gh or LLM call. A missing association is skipped.
+    # Author gate: before any gh or LLM call. A missing association is skipped
+    # unless UNKNOWN is in allowed-associations.
     association = issue.get("author_association") or "unknown"
     allowed = {a.strip().upper() for a in config.settings.allowed_associations.split(",")}
     if association.upper() not in allowed:

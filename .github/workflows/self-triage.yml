@@ -1,5 +1,7 @@
-# Self-triage: dogfoods the action by triaging every new/edited issue in
-# this repo. Side effects: labels may be added; one sticky summary comment
+# Self-triage: dogfoods the action on new/edited issues in this repo. Once the
+# pin below moves past v0.7.2, only issues by allowed associations (default
+# OWNER, MEMBER, COLLABORATOR) are triaged. Side effects: labels may be added;
+# one sticky summary comment
 # is posted (or edited on re-runs).
 #
 # Label-application by the action uses secrets.GITHUB_TOKEN, so the

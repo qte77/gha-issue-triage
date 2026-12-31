@@ -42,8 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Issue title and body are treated as untrusted data in every prompt: fenced in
-  `<issue_title>` / `<issue_body>` tags (delimiters in the text are escaped) and capped at 300
-  and 8,000 characters (#164)
+  `<issue_title_…>` / `<issue_body_…>` tags whose names end in a random suffix per call (delimiters
+  in the text are also escaped) and capped at 300 and 8,000 characters (#164)
 - `uv.lock` is back in step with `pyproject.toml` (`uv lock --check` passes). The release workflow
   now relocks after each version bump (`sync_lockfile: true`), and `action.yaml` runs the app with
   `uv run --no-sync`, so a run no longer rewrites the lock or installs dev tools.

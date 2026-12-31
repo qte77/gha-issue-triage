@@ -36,12 +36,23 @@ def main() -> None:
 
     issue = event.get("issue", {})
     issue_number = issue.get("number")
-    title = issue.get("title", "")
-    body = issue.get("body", "")
+    # The payload carries null, not an absent key, for an empty body.
+    title = issue.get("title") or ""
+    body = issue.get("body") or ""
 
     if not issue_number:
         print("::error::Could not read issue number from event payload")
         sys.exit(1)
+
+    # Author gate: before any gh or LLM call. A missing association is skipped.
+    association = issue.get("author_association") or "unknown"
+    allowed = {a.strip().upper() for a in config.settings.allowed_associations.split(",")}
+    if association.upper() not in allowed:
+        print(
+            f"::notice::Skipping issue #{issue_number}: author association "
+            f"'{association}' is not in allowed-associations"
+        )
+        return
 
     print(f"Triaging issue #{issue_number}: {title}")
 

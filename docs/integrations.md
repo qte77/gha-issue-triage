@@ -20,6 +20,7 @@ Source of truth: [`action.yaml`](../action.yaml).
 | `AI_TOKEN` | No | `github.token` | **Deprecated** — alias for `llm-api-key` |
 | `MAX_DUPLICATES` | No | `10` | Max duplicate candidates |
 | `SIMILARITY_THRESHOLD` | No | `0.6` | Fuzzy match threshold (0-1) |
+| `allowed-associations` | No | `OWNER,MEMBER,COLLABORATOR` | Comma-separated `author_association` values whose issues are triaged; other authors are skipped with a notice. Add `CONTRIBUTOR`, `FIRST_TIME_CONTRIBUTOR`, `FIRST_TIMER` or `NONE` to triage outside contributors |
 | `decide-shadow` | No | `false` | Shadow-mode calibration: ask the triage's decision-shaped questions through the shared `qte77/.github` `decide()` gate and append the probabilities to the sticky comment. Never sets labels or changes the existing analysis — see [decide() shadow mode](#decide-shadow-mode-calibration) |
 | `decide-backend` | No | `clef` | `decide()` backend for shadow mode: `clef`, `jev`, or `cf` |
 | `decide-model` | No | `clef` | Model passed to `decide()` for backend `clef`: `clef` or `clef-flash` |

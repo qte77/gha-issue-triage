@@ -18,6 +18,7 @@ whether the requested thing is implementable at all.
 import json
 import subprocess
 
+from issue_text import UNTRUSTED_NOTE, fence_issue
 from llm import call_llm
 
 
@@ -39,12 +40,12 @@ def analyze_feasibility(title: str, body: str) -> dict:
         "- complexity: one of low, medium, high — implementation difficulty "
         "if feasibility is 'yes' (ignored otherwise).\n"
         "- reasoning: one sentence covering both axes.\n"
-        "- estimated_effort: one of hours, days, weeks (ignored if feasibility is 'no')."
+        "- estimated_effort: one of hours, days, weeks (ignored if feasibility is 'no').\n"
+        f"{UNTRUSTED_NOTE}"
     )
     user_prompt = (
         f"Codebase summary:\n{context}\n\n"
-        f"Issue title: {title}\n"
-        f"Issue body: {body}\n\n"
+        f"{fence_issue(title, body)}\n\n"
         "Analyze this issue's feasibility and complexity."
     )
 

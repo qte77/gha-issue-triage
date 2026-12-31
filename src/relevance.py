@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from issue_text import UNTRUSTED_NOTE, fence_issue
 from llm import call_llm
 
 CATEGORIES = ("bug", "documentation", "feature", "enhancement", "needs discussion", "invalid")
@@ -19,12 +20,12 @@ def score_relevance(title: str, body: str) -> dict:
         "to the repository scope. Respond with valid JSON only, no markdown.\n"
         "Fields: score (1-10), category (one of: bug, documentation, feature, "
         "enhancement, needs discussion, invalid), irrelevant (bool, true if "
-        "score <= 3), reasoning (one sentence)."
+        "score <= 3), reasoning (one sentence).\n"
+        f"{UNTRUSTED_NOTE}"
     )
     user_prompt = (
         f"Repository context:\n{context}\n\n"
-        f"Issue title: {title}\n"
-        f"Issue body: {body}\n\n"
+        f"{fence_issue(title, body)}\n\n"
         "Score this issue's relevance."
     )
 

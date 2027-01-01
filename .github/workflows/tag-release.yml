@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   tag:
-    uses: qte77/.github/.github/workflows/tag-release.yml@b5b6c4146287bc771a77f79ffc745c37cf3b143e  # v0.1.4
+    uses: qte77/.github/.github/workflows/tag-release.yml@8a8697affccf50c3d336cdc85c5932c103af8ccc  # v0.1.6
     permissions:
       contents: write
 ...

@@ -21,7 +21,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: qte77/gha-issue-triage@b4d881469c60843a65b2284cd370e01ba0bef02e  # v0.7.2
+      - uses: qte77/gha-issue-triage@0f368c20c2b362b8682bd5d9e9449dcbd145f162  # v0.8.0
         with:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Path B (OpenAI-compatible) via Cloudflare Workers AI. Requires

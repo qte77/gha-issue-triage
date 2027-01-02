@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `.github/workflows/self-triage.yml` and the README usage example pin v0.8.0
+  (`0f368c20`), so the author gate and the fencing of issue text from #165 are active in this
+  repo's own triage (Refs #166)
+
 ---
 
 ## [0.8.0] - 2027-01-02
